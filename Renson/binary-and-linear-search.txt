@@ -1,0 +1,66 @@
+ProductName binary search:
+
+START
+
+DECLARE ProductName = ["Book", "Fitness Track", "Headphones", "Keyboard", "Laptop", "Monitor",  "Mouse", "Smartphone", "Smartwatch", "Tablet"]
+
+DECLARE Found = False
+
+INPUT ProductSearch 
+
+DECLARE Lowest = 0
+DECLARE Highest = length(ProductName) - 1
+
+While Lowest <= Highest
+
+	DECLARE Mid = (Lowest + Highest) / 2
+	
+	IF ProductName[Mid] == ProductSearch
+		PRINT "Found! Item: " + ProductName[Mid]
+		SET Found = True
+		BREAK
+
+	// According to Denis, use C logic, so the decimal gets dropped.
+	ELSE IF ProductName[Mid] < ProductSearch
+		SET Lowest = Mid + 1
+
+	ELSE
+		SET Highest = Mid - 1
+
+	ENDIF
+
+
+ENDWHILE
+
+IF Found == False
+	PRINT "Product not found."
+ENDIF
+
+END
+
+
+
+
+
+Category Linear search:
+
+START
+
+DECLARE Category = ["Accessory", "Books", "Electronics", "Wearables"]
+DECLARE Found  = False
+
+INPUT CategorySearch
+
+For i = 0 TO length(Category) - 1 
+	IF Category[i] == CategorySearch
+		SET Found = True
+		PRINT "Found! Category: " + Category[i]
+		BREAK
+	ENDIF
+ENDFOR
+
+IF Found == False
+	PRINT "Category not found."
+ENDIF
+
+END
