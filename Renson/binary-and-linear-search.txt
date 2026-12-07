@@ -1,3 +1,6 @@
+// According to Denis, assume ProductName and ProductID are pre-sorted
+
+
 ProductName binary search:
 
 START
@@ -38,8 +41,26 @@ ENDIF
 
 END
 
+ex. 
+Searching for Smartwatch
 
+Lowest = 0
+Highest = 10 - 1 -> Highest = 9 
+Mid = (0 + 9) / 2 -> Mid = 4
 
+ProductName[4] = Laptop < Smartwatch
+Lowest = 4 + 1 -> Lowest = 5
+
+Mid = (5 + 9) / 2 -> Mid = 7
+ProductName[7] = Smartphone < Smartwatch
+
+Lowest = 7 + 1 -> Lowest = 8
+Mid = (8 + 9) / 2 -> Mid = 8
+
+ProductName[8] = Smartwatch == Smartwatch
+
+Found! Item: Smartwatch
+////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 Category Linear search:
@@ -64,3 +85,56 @@ IF Found == False
 ENDIF
 
 END
+
+ex.
+Searching for Car
+
+i = 0
+
+Category[0] = Accessory != Car
+Category[1] = Books != Car
+Category[2] = Electronics != Car
+Category[4] = Wearables != Car
+
+Found = False
+
+Category not found.
+////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+ProductID Linear search:
+
+START
+
+DECLARE ProductID = ["P001", "P002", "P003", "P004", "P005", "P006", "P007", "P008", "P009", "P010"]
+DECLARE Found = False
+
+INPUT IDSearch
+
+For i = 0 TO length(ProductID) - 1
+	IF ProductID[i] == IDSearch
+		SET Found = True
+		PRINT "Found! ProductID: " + ProductID[i]
+		BREAK
+	ENDIF
+ENDFOR
+
+IF Found == False
+	PRINT "ID not found"
+ENDIF
+
+END
+
+ex.
+Searching for P006
+
+ProductID[0] = P001 != P006
+Product[1] = P002 != P006
+Product[2] = P003 != P006
+Product[3] = P004 != P006
+Product[4] = P005 != P006
+Product[5] = P006 == P006
+
+Found! ProductID: P006
+
+I chose to use linear search instead of binary, because both methods provided similar times to find the product, and it varied depending on which ID was being searched for. For example, if it was near the beginning like P001-P003 linear would get there first or at the same time, but if it was closer to the end like P006-P010, binary search was generally faster. Since the difference in execution time was fairly small, there was one benefit linear search had that put it above binary, and that it had simpler code. Because linear contained less lines of code, it also offered easier readability, and with that in mind, I felt that linear search was a more practical choice.    
