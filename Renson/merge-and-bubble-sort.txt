@@ -1,2 +1,24 @@
 ProductName merge sort:
 
+FUNCTION MergeSort[Names]
+
+	DECLARE left = []
+	DECLARE right = []
+	
+	IF length(Names) <= 1
+		Return Names
+	ENDIF
+	
+	Mid = length(Names) / 2
+	
+	for i = 0 TO length(Names) - 1
+		IF Names[i] <= Names[Mid]
+			APPEND Names[i] TO left
+		ELSE 
+			APPEND Names[i] TO right
+		ENDIF
+	
+
+START
+
+DECLARE ProductName = ["Book", "Fitness Track", "Headphones", "Keyboard", "Laptop", "Monitor",  "Mouse", "Smartphone", "Smartwatch", "Tablet"]
