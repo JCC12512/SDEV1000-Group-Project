@@ -1,9 +1,8 @@
 ProductName merge sort:
 
-FUNCTION MergeSort[Names]
-
-	DECLARE left = []
-	DECLARE right = []
+FUNCTION MergeSort(Names)
+	DECLARE Left = []
+	DECLARE Right = []
 	
 	IF length(Names) <= 1
 		Return Names
@@ -12,13 +11,55 @@ FUNCTION MergeSort[Names]
 	Mid = length(Names) / 2
 	
 	for i = 0 TO length(Names) - 1
-		IF Names[i] <= Names[Mid]
+		IF i < Mid
 			APPEND Names[i] TO left
 		ELSE 
 			APPEND Names[i] TO right
 		ENDIF
+
+	LeftList = MergeSort(Left)
+	RightList = MergeSort(Right)
+	RETURN Merge(LeftList, RightList)
+ENDFUNCTION
+
+FUNCTION Merge(left, right)
+	DECLARE SortedList = []
+	DECLARE L = 0
+	DECLARE R = 0
+
+	WHILE L < length(Left) AND R < length(Right)
+		IF Left[L] < Right[R]
+			APPEND Left[L] TO SortedList
+			L + 1
+		ELSE IF Left[L] == Right[R]
+			APPEND Left[L] TO SortedList
+			APPEND Right[R] TO SortedList
+			L + 1
+			R + 1
+		ELSE
+			APPEND Right[R] TO SortedList
+			R + 1
+	ENDWHILE
+
+	WHILE L < length(Left)
+		APPEND Left[L] TO SortedList
+		L + 1
+	ENDWHILE
+
+	WHILE R < length(Right)
+		APPEND Right[R] TO SortedList
+		R + 1
+	ENDWHILE
 	
+	RETURN SortedList
+ENDFUNCTION
 
 START
 
 DECLARE ProductName = ["Book", "Fitness Track", "Headphones", "Keyboard", "Laptop", "Monitor",  "Mouse", "Smartphone", "Smartwatch", "Tablet"]
+
+DECLARE FinishedSort = MergeSort(ProductName)
+PRINT FinishedSort
+
+END
+	
