@@ -12,9 +12,9 @@ FUNCTION MergeSort(Names)
 	
 	for i = 0 TO length(Names) - 1
 		IF i < Mid
-			APPEND Names[i] TO left
+			ADD Names[i] TO left
 		ELSE 
-			APPEND Names[i] TO right
+			ADD Names[i] TO right
 		ENDIF
 
 	LeftList = MergeSort(Left)
@@ -29,26 +29,26 @@ FUNCTION Merge(left, right)
 
 	WHILE L < length(Left) AND R < length(Right)
 		IF Left[L] < Right[R]
-			APPEND Left[L] TO SortedList
-			L + 1
+			ADD Left[L] TO SortedList
+			L = L + 1
 		ELSE IF Left[L] == Right[R]
-			APPEND Left[L] TO SortedList
-			APPEND Right[R] TO SortedList
-			L + 1
-			R + 1
+			ADD Left[L] TO SortedList
+			ADD Right[R] TO SortedList
+			L = L + 1
+			R = R + 1
 		ELSE
-			APPEND Right[R] TO SortedList
-			R + 1
+			ADD Right[R] TO SortedList
+			R = R + 1
 	ENDWHILE
 
 	WHILE L < length(Left)
-		APPEND Left[L] TO SortedList
-		L + 1
+		ADD Left[L] TO SortedList
+		L = L + 1
 	ENDWHILE
 
 	WHILE R < length(Right)
-		APPEND Right[R] TO SortedList
-		R + 1
+		ADD Right[R] TO SortedList
+		R = R + 1
 	ENDWHILE
 	
 	RETURN SortedList
@@ -56,10 +56,48 @@ ENDFUNCTION
 
 START
 
-DECLARE ProductName = ["Book", "Fitness Track", "Headphones", "Keyboard", "Laptop", "Monitor",  "Mouse", "Smartphone", "Smartwatch", "Tablet"]
+DECLARE ProductName = ["Headphones", "Smartphone", "Tablet", "Keyboard", "Monitor", "Book", "Fitness Track", "Smartwatch", "Mouse", "Laptop"]
 
 DECLARE FinishedSort = MergeSort(ProductName)
 PRINT FinishedSort
 
 END
 	
+
+
+Price bubble sort: 
+
+START
+
+DECLARE Sorted = False
+DECLARE Price = [50, 500, 300, 30, 200, 1000, 20, 100, 150, 25]
+DECLARE Highest = 0
+DECLARE Lowest = 0
+
+WHILE Sorted == False
+	
+	SET Sorted = True
+	
+	FOR i = 0 TO length(Price) - 2
+
+		IF Price[i] > Price[i + 1]
+			SET Highest = Price[i]
+			SET Lowest = Price[i + 1]
+			SET Price[i + 1] = Highest
+			SET Price[i] = Lowest
+			SET Sorted = False
+		ENDIF
+
+	ENDFOR
+
+ENDWHILE
+
+END	
+
+
+
+
+
+
+
+

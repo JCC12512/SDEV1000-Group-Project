@@ -1,0 +1,56 @@
+Bubble sort example:
+Price = [50, 500, 300, 30, 200]
+
+1st iteration 					2nd iteration
+
+Price[0] > Price[0+1] 				Price[0] > Price[0+1]          
+50 > 500 					50 > 300
+[50, 500, 300, 30, 200] 			[50, 300, 30, 200, 500]
+
+Price[1] > Price[1+1] 				Price[1] > Price[1+1]
+500 > 300 					300 > 30
+Highest = 500					Highest = 300
+Lowest = 300 					Lowest = 30
+Price[1+1] = 500				Price[1+1] = 300
+Price[1] = 300					Price[1] = 30
+[50, 300, 500, 30, 200]				[50, 30, 300, 200, 500]
+
+Price[2] > Price[2+1]				Price[2] > Price[2+1]
+500 > 30					300 > 200
+Highest = 500					Highest = 300
+Lowest = 30					Lowest = 200
+Price[2+1] = 500				Price[2+1] = 300
+Price[2] = 30					Price[2] = 200
+[50, 300, 30, 500, 200]				[50, 30, 200, 300, 500]
+
+Price[3] > Price[3+1]				Price[3] > Price[3+1]
+500 > 200					300 > 500
+Highest = 500					[50, 30, 200, 300, 500]
+Lowest = 200					Sorted = False
+Price[3+1] = 500
+Price[3] = 200
+[50, 300, 30, 200, 500]
+Sorted = False
+-      
+3rd iteration					4th iteration
+						[30, 50, 200, 300, 500]
+Price[0] > Price[0+1]				Sorted = True         
+50 > 30						ENDWHILE
+Highest = 50
+Lowest = 30
+Price[0+1] = 50
+Price[0] = 30
+[30, 50, 200, 300, 500]
+
+Price[1] > Price[1+1]
+50 > 200
+[30, 50, 200, 300, 500]
+
+Price[2] > Price[2+1]
+200 > 300
+[30, 50, 200, 300, 500]
+
+Price[3] > Price[3+1]
+300 > 500
+[30, 50, 200, 300, 500]
+Sorted = False
