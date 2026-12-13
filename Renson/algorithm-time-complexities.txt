@@ -1,0 +1,29 @@
+Binary Search:
+O(log n) - This takes on logarithmic time, because the time increases slightly when you increase the data. The reason for it's slight increase of time, is because it halves the data every time it's searching for the answer. For example, 100 items, cut in half, 1 comparison already down to 50 items, cut in half again 2 comparisons 25 items, 3 comparisons 12 items, 4 comparisons 6 items, 5 comparisons 3 items, 6 comparisons 1 item. If we repeat it with 80 items, 1 comparison 40 items, 2 comparisons 20 items, 3 comparisons 10 items, 4 comparisons 5 items, 5 comparisons 2 items, 6 comparisons 1 item.
+
+Linear Search:
+O(n) - It's time complexity increases linearly, because the amount of work it takes is proportional to the amount of data present. For example, if you had 10 items in an array, then the max number of comparisons would be 10. As the dataset grows, the number of comparisons grows proportionally to the data. 
+
+Bubble Sort:
+O(n²) - Time complexity increases quadratically. Unlike Linear Search, when new data comes in, it needs to do multiple runs on the code to make sure it's sorted. For example, as the amount of data increases, the number of comparisons increases a lot. This is because Bubble Sort repeatedly compares elements until the list is sorted.
+
+Merge Sort:
+O(n log n) - Linearithmic time. This takes both logarithmic and linear time and puts them together. This is because unlike the other algorithms, it takes two parts. One for division and for merging. The division process takes logarithmic time, since it's similar to binary search where it repeatedly splits them in half over and over until it gets to 1 value. The merging process takes the linear part, since the more data being input, the time it takes to merge is proportional to the inputs.
+
+----------------------------------------------------------------------------------------------------
+
+Benefits and Drawbacks:
+
+While Linear Search and Bubble sort both work well with small sets of data, but when the data get's too large, it becomes too inefficient compared to the other algorithms.
+
+Binary Search works well with large datasets, and that's one thing that put's it above Linear Search, but when the data's unsorted, then the algorithm practically becomes useless.
+
+Merge Sort tackles both problems quite well, working well with large and small datasets, and unsorted or sorted data, the one drawback it does have is the complex lines of code. For that reason, recommended to be used for larger sets of data, since in smaller sets while it the work could be less, the code isn't worth for 10 items.
+
+----------------------------------------------------------------------------------------------------
+
+Justifications:
+
+Bubble Sort for Price and Category, as well as Linear Search for Category and ProductID, were chosen because of how small the dataset was, with some containing 4, and the max containing 10 items. It wasn't worth the complex code, when these algorithms can do it with the sufficient efficiency.
+
+Binary Search and Merge Sort for ProductName works, even though it still has 10 items in the array because it's still efficient with it's linearithmic and logarithmic time complexities. These algorithms show some flexibility when the dataset grows. The only main drawback is that they're more complex then what is needed for the size of the current dataset. 

@@ -62,7 +62,40 @@ DECLARE FinishedSort = MergeSort(ProductName)
 PRINT FinishedSort
 
 END
+
+
+
 	
+Category bubble sort:
+
+START
+
+DECLARE Sorted = False
+DECLARE Category = ["Accessory", "Electronics", "Books", "Wearables"]
+DECLARE Highest = 0
+DECLARE Lowest = 0
+
+WHILE Sorted == False
+	
+	SET Sorted = True
+	
+	FOR i = 0 TO length(Price) - 2
+
+		IF Category[i] > Category[i + 1]
+			SET Highest = Category[i]
+			SET Lowest = Category[i + 1]
+			SET Category[i + 1] = Highest
+			SET Category[i] = Lowest
+			SET Sorted = False
+		ENDIF
+
+	ENDFOR
+
+ENDWHILE
+
+END	
+
+
 
 
 Price bubble sort: 
@@ -94,7 +127,7 @@ ENDWHILE
 
 END	
 
-
+I chose to use bubble sort instead of merge sort because of how small the dataset is. Although merge sort has better time complexity, the difference in performance would be relatively unnoticeable with only 10 pieces to sort. Considering this, I thought that bubble sort would be more convenient because it's easier to implement, and requires less lines of code.
 
 
 
