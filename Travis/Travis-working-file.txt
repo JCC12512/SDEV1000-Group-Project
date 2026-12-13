@@ -17,23 +17,86 @@ Complete the remaining reporting requirements and prepare the submitted document
 
 - Write pseudocode to find the top five products by total quantity sold.
 START
-FUNCTION findTopFiveByQuantity(list)
-    DECLARE topProducts = [ProductID, Quantity]
-    DECLARE dataSet = [loadSalesData(sales_data)]
-    FOR i = 0 TO length(dataSet) -1
-        IF dataSet[i].ProductID NOT IN topProducts THEN
-            SET topProducts = topProducts + [ProductID = dataSet[i].ProductID, quantity = dataSet[i].Quantity]
+FUNCTION findTopFiveByQuantity()
+    DECLARE dataSet = loadSalesData()
+    DECLARE productTotals = []
+
+    FOR EACH sale IN dataSet
+        SET productRecord TO FIND record IN productTotals
+            WHERE record.ProductID = sale.ProductID
+
+        IF productRecord does not exist THEN
+            ADD {ProductID: sale.ProductID,
+                 ProductName: sale.ProductName,
+                 TotalQuantity: sale.Quantity}
+                TO productTotals
         ELSE
-            SET topProducts WHERE topProducts.ProductID == dataSet[i].ProductID = topProducts.Quantity + dataSet[i].Quantity
+            SET productRecord.TotalQuantity TO
+                productRecord.TotalQuantity + sale.Quantity
+        END IF
+    END FOR
 
-        ENDIF
-    ENDFOR
-ENDFUNCTION
+    SORT productTotals BY TotalQuantity descending,
+        then ProductID ascending
+    RETURN first 5 records in productTotals
+END FUNCTION
 END
-
-
 - Write pseudocode to find the bottom five products by total quantity sold.
+START
+FUNCTION findBottomFiveByQuantity()
+    DECLARE dataSet = loadSalesData()
+    DECLARE productTotals = []
+
+    FOR EACH sale IN dataSet
+        SET productRecord TO FIND record IN productTotals
+            WHERE record.ProductID = sale.ProductID
+
+        IF productRecord does not exist THEN
+            ADD {ProductID: sale.ProductID,
+                 ProductName: sale.ProductName,
+                 TotalQuantity: sale.Quantity}
+                TO productTotals
+        ELSE
+            SET productRecord.TotalQuantity TO
+                productRecord.TotalQuantity + sale.Quantity
+        END IF
+    END FOR
+
+    SORT productTotals BY TotalQuantity ascending,
+        then ProductID ascending
+    RETURN first 5 records in productTotals
+END FUNCTION
+END
 - Identify the top five and bottom five products in `sales_data.xlsx`.
+START
+FUNCTION findTopAndBottomFive()
+    DECLARE dataSet = loadSalesData()
+    DECLARE productTotals = []
+
+    FOR EACH sale IN dataSet
+        SET productRecord TO FIND record IN productTotals
+            WHERE record.ProductID = sale.ProductID
+
+        IF productRecord does not exist THEN
+            ADD {ProductID: sale.ProductID,
+                 ProductName: sale.ProductName,
+                 TotalQuantity: sale.Quantity}
+                TO productTotals
+        ELSE
+            SET productRecord.TotalQuantity TO
+                productRecord.TotalQuantity + sale.Quantity
+        END IF
+    END FOR
+
+    SORT productTotals BY TotalQuantity descending
+    SET topFive TO first 5 records in productTotals
+
+    SORT productTotals BY TotalQuantity ascending
+    SET bottomFive TO first 5 records in productTotals
+
+    RETURN topFive, bottomFive
+END FUNCTION
+END
 - Present the result using a labelled list and a bar chart.
 
 #### Correlation Analysis
