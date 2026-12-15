@@ -16,6 +16,7 @@ Complete the remaining reporting requirements and prepare the submitted document
 #### Product Analysis
 
 - Write pseudocode to find the top five products by total quantity sold.
+
 START
 FUNCTION findTopFiveByQuantity()
     DECLARE dataSet = loadSalesData()
@@ -41,7 +42,9 @@ FUNCTION findTopFiveByQuantity()
     RETURN first 5 records in productTotals
 END FUNCTION
 END
+
 - Write pseudocode to find the bottom five products by total quantity sold.
+
 START
 FUNCTION findBottomFiveByQuantity()
     DECLARE dataSet = loadSalesData()
@@ -67,7 +70,9 @@ FUNCTION findBottomFiveByQuantity()
     RETURN first 5 records in productTotals
 END FUNCTION
 END
+
 - Identify the top five and bottom five products in `sales_data.xlsx`.
+
 START
 FUNCTION findTopAndBottomFive()
     DECLARE dataSet = loadSalesData()
