@@ -1,0 +1,135 @@
+OPTIMIZATION RESEARCH NOTES
+SDEV1000 Assignment 3: Online Store Inventory Management System
+
+Purpose
+-------
+Use these notes to understand possible efficiency improvements, research them,
+and decide what belongs in your own report and presentation. They are study
+notes, not finished assignment text. Explain your choices in your own words and
+adapt examples to the design your group actually proposes.
+
+What the assignment requires
+----------------------------
+The Brightspace instructions require at least two optimizations that improve
+the efficiency of the overall system. For each, describe the idea and explain
+why it is suitable; if it is already in your design, explain why. The
+presentation also needs to describe optimizations that are implemented or
+proposed.
+
+The required search and sort algorithms are separate requirements. In
+particular, the instructions specify Binary Search for ProductName, Linear
+Search for Category, either Linear or Binary Search for ProductID, Merge Sort
+for ProductName, Bubble Sort for Category, and either Merge Sort or Bubble
+Sort for Price. An optional optimization should not silently replace any
+required algorithm or its pseudocode and justification.
+
+Optimization ideas
+------------------
+
+1. Reuse an inventory list sorted by ProductName
+
+What changes: Keep inventory records in ProductName order after the required
+Merge Sort, and use that ordered list for repeated ProductName searches rather
+than sorting the inventory again before each search.
+
+When it helps and why: This is useful when employees search by name many times
+while the inventory changes infrequently. Binary Search only works correctly
+when the searched list is sorted by the same key. Sorting once and reusing the
+result avoids repeating the sorting work for every lookup.
+
+Efficiency: For n products, Merge Sort takes O(n log n) time; Binary Search
+takes O(log n) time per lookup. Sorting anew before each of q lookups would
+cost O(q * n log n) for sorting, in addition to the searches. If the list is
+sorted once and reused, the corresponding work is O(n log n + q log n) between
+updates. These are growth-rate estimates, not predictions of real elapsed time.
+
+Trade-off and assignment fit: Adding, deleting, or changing a product name can
+make the order stale. The design must re-sort or maintain the ordered list
+after relevant changes. Maintaining order during insertion into an array can
+itself require O(n) shifting. Keep the required Merge Sort and Binary Search
+in the design; explain when the sorted order is refreshed and how you would
+check that searches still return the correct product after an inventory
+change.
+
+2. Use a ProductID lookup index for frequent inventory lookups
+
+What changes: In addition to the product records, maintain a lookup structure
+that maps each unique ProductID to its product record or position. The
+inventory remains the source of product details; the index is a shortcut for
+finding the matching record.
+
+When it helps and why: ProductID is used to identify a specific item during
+updates, sales processing, and other lookups. A direct index can avoid
+scanning every product when these operations happen frequently.
+
+Efficiency: A hash-table-style index typically has O(1) average lookup and
+update time, compared with O(n) for Linear Search through n products. Its
+worst-case lookup can be O(n), depending on collisions and the implementation.
+It also needs O(n) extra space for n indexed products.
+
+Trade-off and assignment fit: The index must be updated whenever a product is
+added or removed, and any stored position must remain valid if the inventory
+is rearranged. A stale index can return the wrong product. This is an optional
+design proposal, not one of the specified search algorithms: still include and
+justify the required Linear or Binary Search for ProductID in the assignment.
+If you propose both, explain which one is the required algorithm and what
+additional role the index serves. Test lookups after adding, removing, and
+sorting products.
+
+3. Aggregate sales quantities with a ProductID-keyed map
+
+What changes: When calculating top or bottom products, keep each product's
+running quantity total in a map keyed by ProductID. For each sales row, add its
+Quantity to that product's total rather than repeatedly searching a separate
+list of accumulated products.
+
+When it helps and why: This is relevant to the required top-five and
+bottom-five product analysis. The current working pseudocode searches the
+growing productTotals list for every row. With R sales rows and P distinct
+products, that approach can take O(R * P) time in the worst case for the
+repeated searches. A hash-map approach typically aggregates in O(R) average
+time, then sorts the P product totals in O(P log P) time. It uses O(P) extra
+space. Hash-map operations can have worse worst-case performance, so state the
+average-case assumption if you use it.
+
+Trade-off and assignment fit: A map uses extra memory, and the final ranked
+results still need sorting. Preserve the required separate top-five and
+bottom-five functions and their output rules if following the existing Travis
+working notes. Each result must sum all rows for a ProductID, retain a product
+name for display, and use a consistent tie-breaker (the working notes use
+ProductID ascending). Verify that the quantities match a PivotTable or an
+independent calculation from the workbook. Use this proposal only if maps or
+keyed lookup structures are appropriate to the pseudocode conventions taught
+in your course.
+
+How to choose and explain your recommendations
+-----------------------------------------------
+For each optimization you select:
+
+- Identify the repeated or expensive work in the unoptimized design.
+- Describe the data structure or process change, and where it fits in the
+  inventory, sales, or reporting modules.
+- Explain the conditions where it helps; an improvement for many searches may
+  not matter for a tiny inventory or a one-time report.
+- State the benefit, a meaningful limitation or cost, and any complexity
+  comparison you can support.
+- Describe how the design keeps data correct and how you would test it.
+- Make clear whether it is part of the proposed design or a future suggestion.
+
+Useful checks for this project include testing name searches after product
+names change, checking that an ID index stays synchronized after inventory
+updates, and comparing aggregated product totals with the supplied sales
+workbook. Do not claim an optimization was implemented unless the design
+actually includes it.
+
+Source distinction
+------------------
+The Brightspace instructions and rubric are the requirements source. They
+require two or more efficiency optimizations but do not mandate any of the
+specific ideas above. The Travis working notes suggest an ID lookup index and
+reusing a sorted product list; the sales aggregation map is an additional
+proposal based on the working top/bottom-five pseudocode. These notes do not
+replace the assignment requirements. The assignment says only the final
+project-submission.docx and the single presentation file are graded, so this
+separate research file is for preparation and is not itself a graded
+submission.

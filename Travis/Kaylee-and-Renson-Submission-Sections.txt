@@ -1,0 +1,478 @@
+KAYLEE AND RENSON CONTRIBUTIONS
+Organized for copy/paste into SDEV-1000-Group-7-Submission.docx
+Keysean's work is excluded.
+
+
+1. Inventory Management Module
+
+Problem Analysis and Decomposition for this module
+
+Overview:
+The Inventory Management Module handles all product details and allows employees to add, update, remove, search, and sort products in the inventory. Employees can continue performing operations until they choose to quit. No login or authentication is required.
+
+Decomposition:
+- Menu: Shows the available options and repeats until the employee chooses to quit.
+- Add Product: Accepts ProductID, ProductName, Category, Price, and Quantity, validates the values, and adds a new product.
+- Update Product: Finds a product by ProductID and allows the employee to modify its price, quantity, or category after validating the new value.
+- Remove Product: Finds a product by ProductID and removes it from the inventory.
+- Validation: Checks the ProductID, ProductName, Category, Price, and Quantity.
+- Search and Sort: Finds and orders products. Search is also used by add, update, and remove operations.
+
+Validations:
+- ProductID: Must be a unique, alphanumeric identifier. An ID that is already in use or contains a symbol, such as "#", must be rejected.
+- ProductName: Must be a string and must not be empty.
+- Category: Must be a string and must not be empty.
+- Price: Must be a decimal value greater than zero.
+- Quantity: Must be a whole number greater than or equal to zero.
+
+
+Adding a New Product
+
+Functionality:
+- The employee enters a ProductID, ProductName, Category, Price, and Quantity for the new product.
+- The system validates each input.
+- If an input is invalid, the system displays an error message and asks the employee to re-enter it.
+- If all inputs are valid, the new product is added to the inventory.
+- The system displays a confirmation message and returns to the menu.
+
+Pseudocode:
+FUNCTION addProduct(inventory)
+    PRINT "Enter product ID:"
+    INPUT productID
+
+    WHILE productID is not alphanumeric OR searchByID(productID, inventory) != -1
+        PRINT "ID must be unique and alphanumeric. Try again."
+        INPUT productID
+    ENDWHILE
+
+    PRINT "Enter product name:"
+    INPUT productName
+    WHILE productName == ""
+        PRINT "Product name must not be empty. Try again."
+        INPUT productName
+    ENDWHILE
+
+    PRINT "Enter category:"
+    INPUT category
+    WHILE category == ""
+        PRINT "Category cannot be empty. Try again."
+        INPUT category
+    ENDWHILE
+
+    PRINT "Enter price:"
+    INPUT price
+    WHILE price <= 0
+        PRINT "Price must be greater than zero. Try again."
+        INPUT price
+    ENDWHILE
+
+    PRINT "Enter quantity:"
+    INPUT quantity
+    WHILE quantity is not a whole number OR quantity < 0
+        PRINT "Must be a whole number, 0 or more. Try again."
+        INPUT quantity
+    ENDWHILE
+
+    SET newProduct = (productID, productName, category, price, quantity)
+    ADD newProduct TO inventory
+    PRINT "New product has been added."
+ENDFUNCTION
+
+Note: searchByID(productID, inventory) uses the ProductID linear search below. It returns the product's position in the inventory or -1 if the product is not found.
+
+
+Updating an Existing Product
+
+Functionality:
+- The employee enters a ProductID, and the system searches for the product.
+- If the product is not found, the system displays a message and returns to the menu.
+- The employee chooses whether to modify the price, quantity, or category.
+- The new value is validated. If it is invalid, the system displays an error message and asks the employee to enter it again.
+- The product is updated and the system displays a confirmation message.
+
+Modifying Price:
+- The employee enters a new price.
+- The value must be greater than zero.
+- If it is valid, the price is updated and a confirmation message is displayed.
+
+Modifying Quantity:
+- The employee enters a new quantity.
+- The value must be a whole number greater than or equal to zero.
+- If it is valid, the quantity is updated and a confirmation message is displayed.
+
+Modifying Category:
+- The employee enters a new category.
+- The value must not be empty.
+- If it is valid, the category is updated and a confirmation message is displayed.
+
+Pseudocode:
+FUNCTION updateProduct(inventory)
+    PRINT "Enter product ID:"
+    INPUT productID
+    SET result = searchByID(productID, inventory)
+
+    IF result == -1 THEN
+        PRINT "Product not found"
+    ELSE
+        PRINT "1. Price 2. Quantity 3. Category"
+        INPUT choice
+
+        IF choice == 1 THEN
+            PRINT "Enter new price:"
+            INPUT newPrice
+            WHILE newPrice <= 0
+                PRINT "Price must be greater than 0"
+                INPUT newPrice
+            ENDWHILE
+            SET price of inventory[result] = newPrice
+            PRINT "Product has been updated"
+        ELSE IF choice == 2 THEN
+            PRINT "Enter new quantity:"
+            INPUT newQuantity
+            WHILE newQuantity is not a whole number OR newQuantity < 0
+                PRINT "Must be whole number, 0 or more"
+                INPUT newQuantity
+            ENDWHILE
+            SET quantity of inventory[result] = newQuantity
+            PRINT "Product has been updated"
+        ELSE IF choice == 3 THEN
+            PRINT "Enter new category:"
+            INPUT newCategory
+            WHILE newCategory == ""
+                PRINT "Category must not be empty"
+                INPUT newCategory
+            ENDWHILE
+            SET category of inventory[result] = newCategory
+            PRINT "Product has been updated"
+        ELSE
+            PRINT "Menu option not valid"
+        ENDIF
+    ENDIF
+ENDFUNCTION
+
+Note: searchByID(productID, inventory) uses the ProductID linear search below. It returns the product's position in the inventory or -1 if the product is not found.
+
+
+Removing an Existing Product
+
+Functionality:
+- The employee enters a ProductID, and the system searches for the product.
+- If the product is not found, the system displays a message and returns to the menu.
+- If the product is found, it is removed from the inventory.
+- The system displays a confirmation message and returns to the menu.
+
+Pseudocode:
+FUNCTION removeProduct(inventory)
+    PRINT "Enter product ID:"
+    INPUT productID
+    SET result = searchByID(productID, inventory)
+
+    IF result == -1 THEN
+        PRINT "Product not found"
+    ELSE
+        REMOVE inventory[result] FROM inventory
+        PRINT "Product has been removed from inventory"
+    ENDIF
+ENDFUNCTION
+
+Note: searchByID(productID, inventory) uses the ProductID linear search below. It returns the product's position in the inventory or -1 if the product is not found.
+
+Flowchart:
+The available source document contains a complete inventory-module flowchart as an embedded image named image1.png inside Kaylee-inventory-CRUD.docx. Insert that image at this location in the submission document. The source document does not contain the flowchart as editable text.
+
+
+Search by Product Name
+
+ProductName Binary Search pseudocode:
+// Use this algorithm only when ProductName values are sorted alphabetically.
+
+START
+
+DECLARE ProductName = ["Book", "Fitness Track", "Headphones", "Keyboard", "Laptop", "Monitor", "Mouse", "Smartphone", "Smartwatch", "Tablet"]
+DECLARE Found = False
+
+INPUT ProductSearch
+
+DECLARE Lowest = 0
+DECLARE Highest = length(ProductName) - 1
+
+WHILE Lowest <= Highest
+    DECLARE Mid = (Lowest + Highest) / 2
+
+    IF ProductName[Mid] == ProductSearch
+        PRINT "Found! Item: " + ProductName[Mid]
+        SET Found = True
+        BREAK
+    ELSE IF ProductName[Mid] < ProductSearch
+        SET Lowest = Mid + 1
+    ELSE
+        SET Highest = Mid - 1
+    ENDIF
+ENDWHILE
+
+IF Found == False
+    PRINT "Product not found."
+ENDIF
+
+END
+
+Example:
+Searching for Smartwatch:
+- Lowest = 0 and Highest = 9.
+- Mid = 4; ProductName[4] is Laptop, which is before Smartwatch, so Lowest becomes 5.
+- Mid = 7; ProductName[7] is Smartphone, which is before Smartwatch, so Lowest becomes 8.
+- Mid = 8; ProductName[8] is Smartwatch.
+- The result is: "Found! Item: Smartwatch."
+
+
+Search by Category
+
+Category Linear Search pseudocode:
+START
+
+DECLARE Category = ["Accessory", "Books", "Electronics", "Wearables"]
+DECLARE Found = False
+
+INPUT CategorySearch
+
+FOR i = 0 TO length(Category) - 1
+    IF Category[i] == CategorySearch
+        SET Found = True
+        PRINT "Found! Category: " + Category[i]
+        BREAK
+    ENDIF
+ENDFOR
+
+IF Found == False
+    PRINT "Category not found."
+ENDIF
+
+END
+
+Example:
+Searching for "Car":
+- Accessory does not match "Car".
+- Books does not match "Car".
+- Electronics does not match "Car".
+- Wearables does not match "Car".
+- Found remains False.
+- The result is: "Category not found."
+
+Rubric note: The assignment requires a Category search to return all products in the matching category. The supplied Renson pseudocode searches a list of category names and returns a match for only the first category entry. It should be extended during final assembly to return every matching product record before the complete report is submitted.
+
+
+Search by Product ID
+
+ProductID Linear Search pseudocode:
+START
+
+DECLARE ProductID = ["P001", "P002", "P003", "P004", "P005", "P006", "P007", "P008", "P009", "P010"]
+DECLARE Found = False
+
+INPUT IDSearch
+
+FOR i = 0 TO length(ProductID) - 1
+    IF ProductID[i] == IDSearch
+        SET Found = True
+        PRINT "Found! ProductID: " + ProductID[i]
+        BREAK
+    ENDIF
+ENDFOR
+
+IF Found == False
+    PRINT "ID not found"
+ENDIF
+
+END
+
+Example:
+Searching for P006:
+- P001 through P005 do not match P006.
+- P006 matches P006.
+- The result is: "Found! ProductID: P006."
+
+Justification:
+Renson selected Linear Search instead of Binary Search because the dataset is small and both methods would require similar search times in many cases. A search near the beginning of the list (P001-P003) is faster or equally fast with Linear Search, while a search near the end (P006-P010) may be faster with Binary Search. Because the difference is small and Linear Search has simpler, more readable code, Linear Search is the practical choice for the current ProductID list.
+
+
+Sort by Product Name
+
+ProductName Merge Sort pseudocode:
+FUNCTION MergeSort(Names)
+    DECLARE Left = []
+    DECLARE Right = []
+
+    IF length(Names) <= 1
+        RETURN Names
+    ENDIF
+
+    Mid = length(Names) / 2
+
+    FOR i = 0 TO length(Names) - 1
+        IF i < Mid
+            ADD Names[i] TO Left
+        ELSE
+            ADD Names[i] TO Right
+        ENDIF
+    ENDFOR
+
+    LeftList = MergeSort(Left)
+    RightList = MergeSort(Right)
+    RETURN Merge(LeftList, RightList)
+ENDFUNCTION
+
+FUNCTION Merge(Left, Right)
+    DECLARE SortedList = []
+    DECLARE L = 0
+    DECLARE R = 0
+
+    WHILE L < length(Left) AND R < length(Right)
+        IF Left[L] < Right[R]
+            ADD Left[L] TO SortedList
+            L = L + 1
+        ELSE IF Left[L] == Right[R]
+            ADD Left[L] TO SortedList
+            ADD Right[R] TO SortedList
+            L = L + 1
+            R = R + 1
+        ELSE
+            ADD Right[R] TO SortedList
+            R = R + 1
+        ENDIF
+    ENDWHILE
+
+    WHILE L < length(Left)
+        ADD Left[L] TO SortedList
+        L = L + 1
+    ENDWHILE
+
+    WHILE R < length(Right)
+        ADD Right[R] TO SortedList
+        R = R + 1
+    ENDWHILE
+
+    RETURN SortedList
+ENDFUNCTION
+
+START
+DECLARE ProductName = ["Headphones", "Smartphone", "Tablet", "Keyboard", "Monitor", "Book", "Fitness Track", "Smartwatch", "Mouse", "Laptop"]
+DECLARE FinishedSort = MergeSort(ProductName)
+PRINT FinishedSort
+END
+
+
+Sort by Category
+
+Category Bubble Sort pseudocode:
+START
+
+DECLARE Sorted = False
+DECLARE Category = ["Accessory", "Electronics", "Books", "Wearables"]
+DECLARE Highest = 0
+DECLARE Lowest = 0
+
+WHILE Sorted == False
+    SET Sorted = True
+
+    FOR i = 0 TO length(Category) - 2
+        IF Category[i] > Category[i + 1]
+            SET Highest = Category[i]
+            SET Lowest = Category[i + 1]
+            SET Category[i + 1] = Highest
+            SET Category[i] = Lowest
+            SET Sorted = False
+        ENDIF
+    ENDFOR
+ENDWHILE
+
+END
+
+
+Sort by Price
+
+Price Bubble Sort pseudocode:
+START
+
+DECLARE Sorted = False
+DECLARE Price = [50, 500, 300, 30, 200, 1000, 20, 100, 150, 25]
+DECLARE Highest = 0
+DECLARE Lowest = 0
+
+WHILE Sorted == False
+    SET Sorted = True
+
+    FOR i = 0 TO length(Price) - 2
+        IF Price[i] > Price[i + 1]
+            SET Highest = Price[i]
+            SET Lowest = Price[i + 1]
+            SET Price[i + 1] = Highest
+            SET Price[i] = Lowest
+            SET Sorted = False
+        ENDIF
+    ENDFOR
+ENDWHILE
+
+END
+
+Justification:
+Renson chose Bubble Sort instead of Merge Sort because the dataset is small. Although Merge Sort has better time complexity, the performance difference would be relatively unnoticeable with only ten items. Bubble Sort is simpler to implement and requires fewer lines of code.
+
+
+4. Algorithm Implementation and Justification
+
+Linear Search
+
+Explanation:
+Linear Search checks values one at a time until it finds the target or reaches the end of the list.
+
+Time Complexity:
+O(n). The amount of work increases linearly with the amount of data. With 10 items, the maximum number of comparisons is 10.
+
+Justification:
+Linear Search works well with small datasets and simple, unsorted lists. It is easy to implement and understand. It becomes inefficient for large datasets because the search may need to inspect every item.
+
+
+Binary Search
+
+Explanation:
+Binary Search repeatedly divides a sorted dataset in half and compares the target with the middle item.
+
+Time Complexity:
+O(log n). Each comparison removes about half of the remaining data.
+
+Example:
+For 100 items, the search checks 50 items, then 25, then 12, then 6, then 3, then 1. For 80 items, the same process requires at most about six halvings.
+
+Justification:
+Binary Search is effective for large datasets and significantly reduces the number of comparisons compared with Linear Search. It only works correctly when the data is sorted.
+
+
+Bubble Sort
+
+Explanation:
+Bubble Sort repeatedly compares adjacent values and swaps them when they are in the wrong order. Repeated passes continue until no swaps are required.
+
+Time Complexity:
+O(n^2). The number of comparisons increases quadratically as the dataset grows.
+
+Justification:
+Bubble Sort is simple and easy to implement, making it suitable for small datasets. It becomes inefficient for large datasets because it performs many repeated comparisons.
+
+
+Merge Sort
+
+Explanation:
+Merge Sort divides a list into smaller parts until each part contains one item, then merges the parts in sorted order.
+
+Time Complexity:
+O(n log n), linearithmic time. The division step is logarithmic and the merging step is linear in the number of items.
+
+Justification:
+Merge Sort works well for both small and large datasets and can sort unsorted data efficiently. It is also more reliable than Bubble Sort for larger lists, although it requires more code and is more complex to implement.
+
+
+Benefits and Drawbacks
+
+- Linear Search and Bubble Sort are easy to understand and work reasonably well with small datasets. Their efficiency decreases as the dataset grows.
+- Binary Search is efficient for sorted, large datasets, but it becomes ineffective if the data is unsorted.
+- Merge Sort is efficient for large datasets and works with sorted or unsorted data, but it requires more code and may be unnecessary for a very small dataset.
