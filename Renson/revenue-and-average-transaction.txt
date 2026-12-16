@@ -1,0 +1,35 @@
+Total Revenue Calculation:
+
+START
+
+INPUT NumberOfOrders
+
+DECLARE TotalRevenue = 0
+
+FOR C = 1 TO NumberOfOrders
+	INPUT PriceForItem
+	
+	SET Total Revenue = TotalRevenue + PriceforItem
+ENDFOR
+
+PRINT "Total Revenue: " + TotalRevenue
+
+END
+
+AVG. Transaction Value:
+
+START
+
+INPUT NumberOfOrders
+DECLARE TotalPrice = 0
+
+FOR C = 1 TO NumberOfOrders
+	INPUT PriceForItem
+	SET TotalPrice = TotalPrice + Transvalue
+ENDFOR
+
+DECLARE AvgTransValue = TotalPrice / NumberOfOrders
+
+PRINT "Average transaction value: " + AvgTransValue
+
+END
